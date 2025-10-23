@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel CSS untuk konsistensi warna */
+        :root {
+            --primary-pink: #f5a9b8;
+            --secondary-pink: #ffc9d4; /* Pink yang lebih cerah untuk efek neon */
+            --light-bg: #f9e4ec;
+            --dark-text: #4a4a4a;
+            --love-color: #ff3377; /* Warna dasar hati yang kuat (Pink Tua) */
+            --love-glow: #ffc9d4; /* Warna glow hati (Pink Muda) */
+        }
+
+        /* Reset dan Gaya Dasar (Mobile First) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Font Poppins, berat default (400) */
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #fff, var(--light-bg));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark-text);
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        h1 {
+            /* Ukuran font diperbesar, tetapi weight dikembalikan ke normal (400) */
+            font-size: 1.8rem; 
+            font-weight: 400; /* Dibuat tidak tebal */
+            margin-bottom: 1.5rem;
+            color: var(--dark-text);
+            letter-spacing: 0.5px;
+        }
+
+        /* =================================
+            MAILBOX (BENTUK CSS PINK)
+            ================================= */
+        .mailbox-wrapper {
+            position: relative;
+            margin-bottom: 2.5rem;
+            width: 180px; 
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Box Utama Kotak Surat (Dasar) */
+        .mailbox-container {
+            width: 90px; 
+            height: 70px;
+            background-color: var(--primary-pink);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 10px var(--primary-pink);
+            animation: mailboxGlow 2s infinite ease-in-out alternate;
+        }
+
+        /* Atap Kotak Surat */
+        .mailbox-container::before {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: 5px;
+            width: 80px;
+            height: 18px;
+            background-color: var(--secondary-pink);
+            border-radius: 6px 6px 0 0;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Pintu/Aksen Depan Kotak Surat (Jendela) */
+        .mailbox-container::after {
+            content: '';
+            position: absolute;
+            bottom: 7px;
+            left: 12px;
+            width: 25px;
+            height: 25px;
+            background-color: #f7e6ea; 
+            border-radius: 4px;
+        }
+        
+        /* Animasi Glow dan "bernapas" */
+        @keyframes mailboxGlow {
+            0% { 
+                box-shadow: 0 0 8px var(--primary-pink), 0 0 12px var(--secondary-pink); 
+                transform: scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 15px var(--primary-pink), 0 0 25px var(--secondary-pink); 
+                transform: scale(1.03); 
+            }
+        }
+        
+        /* =================================
+            LOVE (IKON HATI)
+            ================================= */
+        .love-icon {
+            font-size: 35px; 
+            color: var(--love-color); 
+            text-shadow: 0 0 10px var(--love-glow), 0 0 20px var(--love-glow); 
+            position: absolute;
+            top: 20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            animation: shootLove 3s ease-out infinite; 
+            z-index: 10;
+        }
+
+        @keyframes shootLove {
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, 0) scale(0.7); 
+            }
+            20% { 
+                opacity: 1; 
+                transform: translate(-50%, -10px) scale(1); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translate(-50%, -100px) scale(1.5); 
+            }
+        }
+
+        /* =================================
+            PROGRESS BAR & COUNTDOWN
+            ================================= */
+        .progress-container {
+            width: 90vw; 
+            max-width: 300px; 
+            height: 8px; 
+            background-color: #f3dbe4;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f5b9c5, var(--primary-pink));
+            border-radius: 9999px;
+            transition: width 0.2s ease;
+        }
+
+        p {
+            margin-top: 1rem;
+            font-size: 1rem; 
+            color: #7f7f7f;
+            font-weight: 400; /* Dibuat tidak tebal */
+        }
+
+        .countdown-text {
+            color: var(--love-color); 
+            font-weight: 400; /* Dibuat tidak tebal */
+            font-size: 1.2rem; 
+            margin-left: 5px;
+        }
+        
+        /* Animasi Final (finalPop) telah dihapus dari CSS */
+        
+        .fade-out { 
+            opacity: 0; 
+            transition: opacity 1s ease; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mailbox-wrapper">
+        <div class="mailbox-container"></div>
+        <span class="love-icon">❤️</span> 
+    </div>
+
+    <h1>Loading</h1>
+
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <p>Akan dialihkan dalam <span id="countdown" class="countdown-text">10</span> detik.</p>
+
+    <script>
+        const DURATION_MS = 10000;
+        const INTERVAL_MS = 100;
+        const TOTAL_STEPS = DURATION_MS / INTERVAL_MS;
+        let currentStep = 0;
+
+        const progressBar = document.getElementById('progress-bar');
+        const countdown = document.getElementById('countdown');
+        const body = document.body;
+
+        const loadingInterval = setInterval(() => {
+            currentStep++;
+            const percentage = (currentStep / TOTAL_STEPS) * 100;
+            progressBar.style.width = `${percentage}%`;
+            
+            const remainingSeconds = Math.max(0, Math.floor((DURATION_MS - currentStep * INTERVAL_MS) / 1000));
+            countdown.textContent = remainingSeconds;
+            
+            // Logika untuk animasi final di detik terakhir telah DIHAPUS
+            
+            if (currentStep >= TOTAL_STEPS) {
+                clearInterval(loadingInterval);
+                body.classList.add('fade-out');
+                
+                setTimeout(() => window.location.href = 'happy-graduation.html', 1000);
+            }
+        }, INTERVAL_MS);
+    </script>
+</body>
+</html>
